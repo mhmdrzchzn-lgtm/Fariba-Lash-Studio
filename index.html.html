@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#E8A5B4" />
+  <title>فریبا | مدیریت تخصصی مژه‌کار</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <style>
+    :root {
+      --bg-main: #FFF9FA;
+      --bg-card: #FFFFFF;
+      --pink-soft: #FCEEF2;
+      --pink-primary: #DF8DA1;
+      --pink-dark: #B85D74;
+      --gold-primary: #C89D46;
+      --gold-light: #F7EFE0;
+      --gold-border: #E5CFA2;
+      --text-main: #3B2B30;
+      --text-muted: #846E75;
+      --success: #3E8E63;
+      --warning: #D4882A;
+      --danger: #C94A5A;
+      --shadow: 0 6px 20px rgba(184, 93, 116, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      padding-bottom: 92px;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--pink-soft) 100%);
+      border-bottom: 1.5px solid var(--gold-border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 12px rgba(200, 157, 70, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--pink-primary), var(--gold-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+      font-size: 18px;
+      box-shadow: 0 3px 10px rgba(200, 157, 70, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .brand span {
+      font-size: 11px;
+      color: var(--gold-primary);
+      font-weight: 600;
+      display: block;
+    }
+
+    .header-actions button {
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(229, 207, 162, 0.55);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: linear-gradient(to bottom, var(--pink-primary), var(--gold-primary));
+      border-radius: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: linear-gradient(145deg, #FFFFFF, var(--pink-soft));
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box.gold {
+      background: linear-gradient(145deg, #FFFFFF, var(--gold-light));
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--gold-primary);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-vip {
+      background: linear-gradient(135deg, #F6E6BD, #E5C16C);
+      color: #4A3508;
+      border: 1px solid #C89D46;
+    }
+
+    .badge-normal {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+    }
+
+    .badge-paid {
+      background: #E6F4EC;
+      color: var(--success);
+    }
+
+    .badge-unpaid {
+      background: #FDECEC;
+      color: var(--danger);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #EBD7DD;
+      border-radius: 12px;
+      background: #FFFDFE;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .gallery-upload-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 125px;
+      border: 2px dashed var(--gold-primary);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #FFFDFE, var(--pink-soft));
+      cursor: pointer;
+      overflow: hidden;
+      text-align: center;
+      padding: 10px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .gallery-upload-card:active {
+      background: var(--gold-light);
+    }
+
+    .gallery-upload-card img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .gallery-upload-icon {
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .gallery-upload-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+
+    .gallery-upload-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .visually-hidden-file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+      color: #fff;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(184, 93, 116, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D9B15F, #B58932);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--gold-border);
+      color: var(--text-main);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .btn-danger-soft {
+      background: #FDECEC;
+      color: var(--danger);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-bar input {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 20px;
+      border: 1px solid var(--gold-border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .chip.active {
+      background: var(--gold-primary);
+      color: #fff;
+      border-color: var(--gold-primary);
+    }
+
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .photo-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px dashed var(--gold-border);
+      background: var(--pink-soft);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-tag {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(59, 43, 48, 0.78);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .calc-preview {
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .calc-row.total {
+      border-top: 1px dashed var(--gold-primary);
+      padding-top: 6px;
+      margin-top: 6px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      font-size: 14px;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--gold-border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 12px;
+      z-index: 60;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+
+    .nav-item.active {
+      color: var(--pink-dark);
+      background: var(--pink-soft);
+    }
+
+    .nav-icon {
+      font-size: 19px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 16, 19, 0.88);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-content img {
+      max-width: 95vw;
+      max-height: 78vh;
+      border-radius: 14px;
+      border: 2px solid var(--gold-primary);
+      object-fit: contain;
+      background: #000;
+    }
+
+    .sheet-modal {
+      background: var(--bg-main);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 20px;
+      border: 1.5px solid var(--gold-border);
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .tech-tag {
+      background: var(--gold-light);
+      color: #6E5015;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(200, 157, 70, 0.35);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">ف</div>
+      <div>
+        <h1>فریبا</h1>
+        <span>دستیار تخصصی مژه‌کار</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button onclick="openSettingsModal()">⚙️ تنظیمات و بکاپ</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- تب ۱: داشبورد و نوبت‌های بعدی -->
+    <section id="view-dashboard" class="view active">
+      <div class="stats-grid">
+        <div class="stat-box gold">
+          <div class="stat-label">درآمد خالص من (با انعام)</div>
+          <div class="stat-value" id="stat-my-income">۰ تومان</div>
+          <div class="stat-sub" id="stat-tips-sum">انعام: ۰ تومان</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">سهم سالن</div>
+          <div class="stat-value" id="stat-salon-share">۰ تومان</div>
+          <div class="stat-sub" id="stat-unsettled-salon">تسویه نشده: ۰</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">تعداد کل پرونده‌ها</div>
+          <div class="stat-value" id="stat-total-clients">۰</div>
+          <div class="stat-sub" id="stat-vip-count">VIP: ۰ نفر</div>
+        </div>
+        <div class="stat-box gold">
+          <div class="stat-label">وضعیت چسب فعلی</div>
+          <div class="stat-value" id="stat-glue-days">ثبت نشده</div>
+          <div class="stat-sub" id="stat-glue-sub">برای هشدار تعویض</div>
+        </div>
+      </div>
+
+      <div class="section-title">نوبت‌های ترمیم و یادآوری</div>
+      <div id="upcoming-appointments-list"></div>
+
+      <div class="section-title" style="margin-top:18px;">هشدارهای انبارک</div>
+      <div id="low-stock-alerts"></div>
+    </section>
+
+    <!-- تب ۲: مراجعین و عکس قبل/بعد -->
+    <section id="view-clients" class="view">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div class="section-title" style="margin-bottom:0;">پرونده مراجعین</div>
+        <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openClientModal()">+ ثبت مشتری جدید</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="client-search" placeholder="جستجوی نام، شماره یا افکت..." oninput="renderClients()" />
+        <button class="chip active" data-filter="all" onclick="setClientFilter('all', this)">همه</button>
+        <button class="chip" data-filter="vip" onclick="setClientFilter('vip', this)">👑 VIP</button>
+        <button class="chip" data-filter="normal" onclick="setClientFilter('normal', this)">معمولی</button>
+      </div>
+
+      <div id="clients-list"></div>
+    </section>
+
+    <!-- تب ۳: حساب و کتاب درصدی و انعام -->
+    <section id="view-finance" class="view">
+      <div class="section-title">گزارش مالی و تسویه سالن</div>
+      <div id="finance-summary-card" class="card"></div>
+      <div class="section-title">ریز تراکنش‌ها و درصدها</div>
+      <div id="finance-list"></div>
+    </section>
+
+    <!-- تب ۴: انبارک و وضعیت چسب -->
+    <section id="view-inventory" class="view">
+      <div class="section-title">مدیریت چسب مژه (شمارش معکوس مصرف)</div>
+      <div class="card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نام چسب</label>
+            <input type="text" id="glue-name" placeholder="مثلاً: چسب مکسی / اسکای" />
+          </div>
+          <div class="form-group">
+            <label>تاریخ باز کردن درب چسب (شمسی)</label>
+            <input type="text" id="glue-open-date" placeholder="مثلاً: 1405/09/15" />
+          </div>
+          <div class="form-group">
+            <label>تاریخ میلادی باز شدن (برای شمارش خودکار)</label>
+            <input type="date" id="glue-iso-date" />
+          </div>
+          <div class="form-group">
+            <label>دما و رطوبت محیط (یادداشت)</label>
+            <input type="text" id="glue-env" placeholder="دما ۲۲° / رطوبت ۵۰٪" />
+          </div>
+        </div>
+        <button class="btn btn-gold btn-sm" style="width:100%;" onclick="saveGlueStatus()">ثبت / به‌روزرسانی چسب فعال</button>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin:16px 0 12px;">
+        <div class="section-title" style="margin-bottom:0;">موجودی انبارک</div>
+        <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openInventoryModal()">+ افزودن کالا</button>
+      </div>
+      <div id="inventory-list"></div>
+    </section>
+
+    <!-- تب ۵: محاسبه بهای تمام‌شده مواد برای هر مشتری -->
+    <section id="view-costing" class="view">
+      <div class="section-title">محاسبه مصرف مواد به ازای هر مشتری</div>
+      <div class="card">
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+          قیمت خرید هر ماده اولیه و تعداد مشتری‌هایی که با آن یک بسته سرویس می‌گیرند را وارد کنید تا هزینه دقیق مواد برای هر نفر محاسبه شود.
+        </p>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>نام ماده مصرفی (پالت مژه، چسب، پرایمر، پد زیر چشم، براش...)</label>
+            <input type="text" id="cost-item-name" placeholder="مثلاً: پالت مژه والیوم میکس" />
+          </div>
+          <div class="form-group">
+            <label>قیمت خرید کل بسته (تومان)</label>
+            <input type="number" id="cost-item-price" placeholder="مثلاً: 650000" />
+          </div>
+          <div class="form-group">
+            <label>تعداد مشتری قابل پوشش با این بسته</label>
+            <input type="number" id="cost-item-clients" placeholder="مثلاً: 15" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addCostItem()">افزودن به لیست محاسبه</button>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg, #FFF, var(--gold-light));">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-weight:700; font-size:14px;">هزینه کل مواد مصرفی برای هر مشتری:</span>
+          <span id="total-cost-per-client" style="font-weight:800; font-size:18px; color:var(--pink-dark);">۰ تومان</span>
+        </div>
+      </div>
+
+      <div id="costing-list"></div>
+    </section>
+  </main>
+
+  <!-- منوی پایین -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('dashboard', this)">
+      <span class="nav-icon">✨</span>
+      <span>خانه و نوبت</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('clients', this)">
+      <span class="nav-icon">👁️</span>
+      <span>مراجعین</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('finance', this)">
+      <span class="nav-icon">💰</span>
+      <span>حساب و درصد</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('inventory', this)">
+      <span class="nav-icon">📦</span>
+      <span>انبارک</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('costing', this)">
+      <span class="nav-icon">🧮</span>
+      <span>بهای مواد</span>
+    </button>
+  </nav>
+
+  <!-- مودال ثبت/ویرایش مشتری -->
+  <div class="modal-backdrop" id="client-modal">
+    <div class="sheet-modal">
+      <div class="card-header">
+        <h3 id="client-modal-title" style="font-size:16px;">ثبت پرونده مشتری</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('client-modal')">بستن ✕</button>
+      </div>
+      <input type="hidden" id="edit-client-id" />
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>نام و نام خانوادگی *</label>
+          <input type="text" id="c-name" placeholder="مثلاً: سارا محمدی" />
+        </div>
+        <div class="form-group">
+          <label>شماره موبایل (برای یادآور واتساپ)</label>
+          <input type="tel" id="c-phone" placeholder="09120000000" />
+        </div>
+        <div class="form-group">
+          <label>سطح مشتری</label>
+          <select id="c-tier">
+            <option value="normal">مشتری معمولی</option>
+            <option value="vip">👑 مشتری VIP</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>تاریخ مراجعه (شمسی)</label>
+          <input type="text" id="c-visit-date" placeholder="1405/09/19" />
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:8px; font-size:14px;">پروفایل فنی مژه</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>نوع افکت</label>
+          <select id="c-effect">
+            <option value="کلاسیک">کلاسیک</option>
+            <option value="والیوم">والیوم</option>
+            <option value="مگاوالیوم">مگاوالیوم</option>
+            <option value="هیبرید">هیبرید</option>
+            <option value="اسپایکی">اسپایکی</option>
+            <option value="لیفت و لمینت">لیفت و لمینت</option>
+            <option value="ترمیم">ترمیم</option>
+            <option value="ریمو">ریمو</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>فر (Curl)</label>
+          <select id="c-curl">
+            <option value="C">C</option>
+            <option value="CC">CC</option>
+            <option value="D">D</option>
+            <option value="L">L</option>
+            <option value="M">M</option>
+            <option value="B">B</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>سایز / مپ (Map)</label>
+          <input type="text" id="c-size" placeholder="مثلاً: 8-10-12 گربه‌ای" />
+        </div>
+        <div class="form-group">
+          <label>تاریخ نوبت بعدی (ترمیم)</label>
+          <input type="text" id="c-next-date" placeholder="مثلاً: 1405/10/09" />
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:8px; font-size:14px;">عکس قبل و بعد (از گالری)</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="c-before-input" class="gallery-upload-card" id="box-before-upload">
+            <span class="gallery-upload-icon">📷</span>
+            <span class="gallery-upload-text">انتخاب عکس قبل</span>
+            <span class="gallery-upload-sub">لمس برای باز شدن گالری</span>
+          </label>
+          <input type="file" id="c-before-input" class="visually-hidden-file" accept="image/*" onchange="handlePhotoSelect(event, 'before')" />
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-top:6px;" onclick="useSamplePhoto('before')">🖼️ عکس تستی قبل</button>
+        </div>
+
+        <div class="form-group">
+          <label for="c-after-input" class="gallery-upload-card" id="box-after-upload">
+            <span class="gallery-upload-icon">✨</span>
+            <span class="gallery-upload-text">انتخاب عکس بعد</span>
+            <span class="gallery-upload-sub">لمس برای باز شدن گالری</span>
+          </label>
+          <input type="file" id="c-after-input" class="visually-hidden-file" accept="image/*" onchange="handlePhotoSelect(event, 'after')" />
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-top:6px;" onclick="useSamplePhoto('after')">🖼️ عکس تستی بعد</button>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:8px; font-size:14px;">مالی، درصد سالن، بیعانه و انعام</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>مبلغ کل خدمات (تومان)</label>
+          <input type="number" id="c-total-price" placeholder="1200000" oninput="updateLiveCalc()" />
+        </div>
+        <div class="form-group">
+          <label>درصد سهم من (مژه‌کار %)</label>
+          <input type="number" id="c-my-percent" value="60" min="0" max="100" oninput="updateLiveCalc()" />
+        </div>
+        <div class="form-group">
+          <label>مبلغ انعام (تومان - ۱۰۰٪ برای من)</label>
+          <input type="number" id="c-tip" value="0" placeholder="0" oninput="updateLiveCalc()" />
+        </div>
+        <div class="form-group">
+          <label>بیعانه پرداختی مشتری (تومان)</label>
+          <input type="number" id="c-deposit" value="0" placeholder="0" oninput="updateLiveCalc()" />
+        </div>
+        <div class="form-group">
+          <label>وضعیت پرداخت مشتری</label>
+          <select id="c-client-paid">
+            <option value="paid">تسویه کامل شده</option>
+            <option value="deposit">فقط بیعانه داده</option>
+            <option value="unpaid">پرداخت نشده</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>وضعیت تسویه با سالن</label>
+          <select id="c-salon-settled">
+            <option value="unsettled">تسویه نشده با سالن</option>
+            <option value="settled">تسویه شده با سالن</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-preview" id="live-calc-box">
+        <div class="calc-row"><span>سهم خدمات من:</span><strong id="prev-my-service">۰ تومان</strong></div>
+        <div class="calc-row"><span>انعام خالص من:</span><strong id="prev-tip">۰ تومان</strong></div>
+        <div class="calc-row"><span>سهم سالن:</span><strong id="prev-salon">۰ تومان</strong></div>
+        <div class="calc-row total"><span>کل دریافتی خالص من:</span><span id="prev-net">۰ تومان</span></div>
+      </div>
+
+      <div class="form-group">
+        <label>توضیحات و یادداشت تخصصی</label>
+        <textarea id="c-notes" rows="2" placeholder="حساسیت چشمی، نوع چسب مصرفی، نکات ترمیم..."></textarea>
+      </div>
+
+      <button class="btn btn-primary" onclick="saveClient()">ذخیره پرونده مشتری</button>
+    </div>
+  </div>
+
+  <!-- مودال افزودن کالا به انبارک -->
+  <div class="modal-backdrop" id="inventory-modal">
+    <div class="sheet-modal">
+      <div class="card-header">
+        <h3 style="font-size:16px;">ثبت کالای جدید در انبارک</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('inventory-modal')">بستن ✕</button>
+      </div>
+      <div class="form-group">
+        <label>نام کالا (مثلاً: پالت مژه 0.07 D، ریموور کرمی، کلینزر)</label>
+        <input type="text" id="inv-name" />
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>موجودی فعلی (تعداد)</label>
+          <input type="number" id="inv-qty" value="1" />
+        </div>
+        <div class="form-group">
+          <label>حداقل موجودی برای هشدار</label>
+          <input type="number" id="inv-min" value="2" />
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="saveInventoryItem()">افزودن به انبارک</button>
+    </div>
+  </div>
+
+  <!-- مودال تنظیمات و پشتیبان‌گیری -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="sheet-modal">
+      <div class="card-header">
+        <h3 style="font-size:16px;">تنظیمات و پشتیبان‌گیری (Backup)</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('settings-modal')">بستن ✕</button>
+      </div>
+      <div class="form-group">
+        <label>درصد پیش‌فرض سهم شما در سالن (%)</label>
+        <input type="number" id="set-default-percent" value="60" min="0" max="100" />
+      </div>
+      <div class="form-group">
+        <label>قالب متن یادآور ترمیم در واتساپ</label>
+        <textarea id="set-wa-template" rows="3">سلام {name} عزیز 🌸 یادآوری نوبت ترمیم مژه شما در تاریخ {date}. خوشحال می‌شوم دوباره ببینمتان ✨</textarea>
+      </div>
+      <button class="btn btn-gold btn-sm" style="width:100%; margin-bottom:16px;" onclick="saveAppSettings()">ذخیره تنظیمات</button>
+
+      <div class="section-title" style="font-size:14px;">انتقال و امنیت اطلاعات (فایل JSON)</div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+        تمام اطلاعات و عکس‌ها به صورت آفلاین روی گوشی ذخیره می‌شوند. برای اطمینان یا انتقال به گوشی جدید، فایل پشتیبان تهیه کنید.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="exportBackup()">⬇️ دانلود فایل پشتیبان</button>
+        <label for="backup-file-input" class="btn btn-outline btn-sm" style="flex:1; margin:0; cursor:pointer;">
+          ⬆️ بازیابی از فایل
+        </label>
+        <input id="backup-file-input" type="file" accept=".json,application/json" class="visually-hidden-file" onchange="importBackup(event)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- لایت‌باکس نمایش عکس با ابعاد و کیفیت اصلی -->
+  <div class="modal-backdrop" id="lightbox-modal" onclick="closeModal('lightbox-modal')">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="نمای کامل" />
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span id="lightbox-caption" style="color:#fff; font-size:13px;"></span>
+        <button class="btn btn-gold btn-sm" onclick="closeModal('lightbox-modal')">بستن تصویر</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const DB_NAME = 'FaribaLashDB';
+    const DB_VERSION = 1;
+    let db = null;
+    const memoryPhotoFallback = {};
+
+    const AppState = {
+      clients: [],
+      inventory: [],
+      costItems: [],
+      glue: null,
+      settings: {
+        defaultPercent: 60,
+        waTemplate: 'سلام {name} عزیز 🌸 یادآوری نوبت ترمیم مژه شما در تاریخ {date}. خوشحال می‌شوم دوباره ببینمتان ✨'
+      },
+      filter: 'all',
+      tempPhotos: {
+        beforeThumb: null,
+        beforeFullId: null,
+        afterThumb: null,
+        afterFullId: null
+      }
+    };
+
+    function initDB() {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains('store')) {
+              database.createObjectStore('store');
+            }
+            if (!database.objectStoreNames.contains('photos')) {
+              database.createObjectStore('photos');
+            }
+          };
+          req.onsuccess = (e) => {
+            db = e.target.result;
+            resolve(db);
+          };
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    function dbGet(storeName, key) {
+      return new Promise((resolve) => {
+        if (!db) {
+          if (storeName === 'photos') return resolve(memoryPhotoFallback[key] || null);
+          try {
+            const raw = localStorage.getItem('fariba_' + key);
+            return resolve(raw ? JSON.parse(raw) : null);
+          } catch {
+            return resolve(null);
+          }
+        }
+        try {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(storeName === 'photos' ? (memoryPhotoFallback[key] || null) : null);
+        } catch {
+          resolve(storeName === 'photos' ? (memoryPhotoFallback[key] || null) : null);
+        }
+      });
+    }
+
+    function dbPut(storeName, key, val) {
+      return new Promise((resolve) => {
+        if (storeName === 'photos') {
+          memoryPhotoFallback[key] = val;
+        }
+        if (!db) {
+          if (storeName !== 'photos') {
+            try { localStorage.setItem('fariba_' + key, JSON.stringify(val)); } catch {}
+          }
+          return resolve(true);
+        }
+        try {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(true);
+        } catch {
+          resolve(true);
+        }
+      });
+    }
+
+    function dbDelete(storeName, key) {
+      return new Promise((resolve) => {
+        if (storeName === 'photos') delete memoryPhotoFallback[key];
+        if (!db) return resolve(true);
+        try {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(true);
+        } catch {
+          resolve(true);
+        }
+      });
+    }
+
+    async function persistAppData() {
+      await dbPut('store', 'appData', {
+        clients: AppState.clients,
+        inventory: AppState.inventory,
+        costItems: AppState.costItems,
+        glue: AppState.glue,
+        settings: AppState.settings
+      });
+    }
+
+    async function loadAppData() {
+      const saved = await dbGet('store', 'appData');
+      if (saved) {
+        AppState.clients = saved.clients || [];
+        AppState.inventory = saved.inventory || [];
+        AppState.costItems = saved.costItems || [];
+        AppState.glue = saved.glue || null;
+        AppState.settings = { ...AppState.settings, ...(saved.settings || {}) };
+      }
+      document.getElementById('set-default-percent').value = AppState.settings.defaultPercent;
+      document.getElementById('set-wa-template').value = AppState.settings.waTemplate;
+      if (AppState.glue) {
+        document.getElementById('glue-name').value = AppState.glue.name || '';
+        document.getElementById('glue-open-date').value = AppState.glue.openDate || '';
+        document.getElementById('glue-iso-date').value = AppState.glue.isoDate || '';
+        document.getElementById('glue-env').value = AppState.glue.env || '';
+      }
+    }
+
+    function processImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const thumbCanvas = document.createElement('canvas');
+            const maxThumbW = 360;
+            const scaleThumb = Math.min(1, maxThumbW / img.width);
+            thumbCanvas.width = Math.round(img.width * scaleThumb);
+            thumbCanvas.height = Math.round(img.height * scaleThumb);
+            thumbCanvas.getContext('2d').drawImage(img, 0, 0, thumbCanvas.width, thumbCanvas.height);
+            const thumbDataUrl = thumbCanvas.toDataURL('image/jpeg', 0.72);
+
+            const fullCanvas = document.createElement('canvas');
+            const maxFullW = 1920;
+            const scaleFull = Math.min(1, maxFullW / img.width);
+            fullCanvas.width = Math.round(img.width * scaleFull);
+            fullCanvas.height = Math.round(img.height * scaleFull);
+            fullCanvas.getContext('2d').drawImage(img, 0, 0, fullCanvas.width, fullCanvas.height);
+            const fullDataUrl = fullCanvas.toDataURL('image/jpeg', 0.92);
+
+            URL.revokeObjectURL(objectUrl);
+            resolve({ thumbDataUrl, fullDataUrl });
+          } catch (err) {
+            URL.revokeObjectURL(objectUrl);
+            reject(err);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('خطا در خواندن تصویر'));
+        };
+        img.src = objectUrl;
+      });
+    }
+
+    function createSampleDataUrl(type) {
+      const c = document.createElement('canvas');
+      c.width = 800;
+      c.height = 600;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 800, 600);
+      if (type === 'before') {
+        grad.addColorStop(0, '#FCEEF2');
+        grad.addColorStop(1, '#EBD5DC');
+      } else {
+        grad.addColorStop(0, '#FFF6E3');
+        grad.addColorStop(1, '#F5D3DC');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 800, 600);
+      ctx.strokeStyle = '#C89D46';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(24, 24, 752, 552);
+      ctx.fillStyle = '#3B2B30';
+      ctx.font = 'bold 42px Tahoma, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(type === 'before' ? 'نمونه عکس قبل از کار' : 'نمونه عکس بعد از اکستنشن', 400, 285);
+      ctx.fillStyle = '#846E75';
+      ctx.font = '24px Tahoma, sans-serif';
+      ctx.fillText('کلینیک فریبا | نمایش با کیفیت بالا', 400, 340);
+      return c.toDataURL('image/jpeg', 0.9);
+    }
+
+    async function useSamplePhoto(type) {
+      const sampleFull = createSampleDataUrl(type);
+      const thumbC = document.createElement('canvas');
+      thumbC.width = 360;
+      thumbC.height = 270;
+      const img = new Image();
+      img.onload = async () => {
+        thumbC.getContext('2d').drawImage(img, 0, 0, 360, 270);
+        const thumbDataUrl = thumbC.toDataURL('image/jpeg', 0.72);
+        const photoId = 'photo_' + type + '_' + Date.now();
+        await dbPut('photos', photoId, sampleFull);
+        if (type === 'before') {
+          AppState.tempPhotos.beforeThumb = thumbDataUrl;
+          AppState.tempPhotos.beforeFullId = photoId;
+        } else {
+          AppState.tempPhotos.afterThumb = thumbDataUrl;
+          AppState.tempPhotos.afterFullId = photoId;
+        }
+        setUploadBoxPreview(type, thumbDataUrl);
+      };
+      img.src = sampleFull;
+    }
+
+    function setUploadBoxPreview(type, thumbDataUrl) {
+      const boxId = type === 'before' ? 'box-before-upload' : 'box-after-upload';
+      const labelText = type === 'before' ? 'عکس قبل (تغییر عکس)' : 'عکس بعد (تغییر عکس)';
+      const box = document.getElementById(boxId);
+      if (!box) return;
+
+      if (thumbDataUrl) {
+        box.innerHTML = `
+          <img src="${thumbDataUrl}" alt="${labelText}" />
+          <span class="gallery-upload-sub" style="margin-top:4px;">${labelText}</span>
+        `;
+      } else {
+        box.innerHTML = `
+          <span class="gallery-upload-icon">${type === 'before' ? '📷' : '✨'}</span>
+          <span class="gallery-upload-text">${type === 'before' ? 'انتخاب عکس قبل' : 'انتخاب عکس بعد'}</span>
+          <span class="gallery-upload-sub">لمس برای باز شدن گالری</span>
+        `;
+      }
+    }
+
+    async function handlePhotoSelect(event, type) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const boxId = type === 'before' ? 'box-before-upload' : 'box-after-upload';
+      const box = document.getElementById(boxId);
+      if (box) {
+        box.innerHTML = `<span class="gallery-upload-text">⏳ در حال فشرده‌سازی عکس...</span>`;
+      }
+
+      try {
+        const { thumbDataUrl, fullDataUrl } = await processImageFile(file);
+        const photoId = 'photo_' + type + '_' + Date.now();
+        await dbPut('photos', photoId, fullDataUrl);
+
+        if (type === 'before') {
+          AppState.tempPhotos.beforeThumb = thumbDataUrl;
+          AppState.tempPhotos.beforeFullId = photoId;
+        } else {
+          AppState.tempPhotos.afterThumb = thumbDataUrl;
+          AppState.tempPhotos.afterFullId = photoId;
+        }
+        setUploadBoxPreview(type, thumbDataUrl);
+      } catch (err) {
+        setUploadBoxPreview(type, null);
+        alert('بارگذاری عکس ناموفق بود. لطفاً یک تصویر معتبر انتخاب کنید.');
+      }
+    }
+
+    async function openFullPhoto(photoId, fallbackThumb, caption) {
+      let src = fallbackThumb;
+      if (photoId) {
+        const full = await dbGet('photos', photoId);
+        if (full) src = full;
+      }
+      if (!src) return;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      document.getElementById('lightbox-modal').classList.add('open');
+    }
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('view-' + tabName).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+      renderAll();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('fa-IR') + ' تومان';
+    }
+
+    function openClientModal(clientId = null) {
+      document.getElementById('edit-client-id').value = clientId || '';
+      AppState.tempPhotos = { beforeThumb: null, beforeFullId: null, afterThumb: null, afterFullId: null };
+      document.getElementById('c-before-input').value = '';
+      document.getElementById('c-after-input').value = '';
+      setUploadBoxPreview('before', null);
+      setUploadBoxPreview('after', null);
+
+      if (clientId) {
+        const c = AppState.clients.find(x => x.id === clientId);
+        if (!c) return;
+        document.getElementById('client-modal-title').textContent = 'ویرایش پرونده ' + c.name;
+        document.getElementById('c-name').value = c.name;
+        document.getElementById('c-phone').value = c.phone || '';
+        document.getElementById('c-tier').value = c.tier || 'normal';
+        document.getElementById('c-visit-date').value = c.visitDate || '';
+        document.getElementById('c-effect').value = c.effect || 'والیوم';
+        document.getElementById('c-curl').value = c.curl || 'CC';
+        document.getElementById('c-size').value = c.size || '';
+        document.getElementById('c-next-date').value = c.nextDate || '';
+        document.getElementById('c-total-price').value = c.totalPrice || '';
+        document.getElementById('c-my-percent').value = c.myPercent ?? AppState.settings.defaultPercent;
+        document.getElementById('c-tip').value = c.tip || 0;
+        document.getElementById('c-deposit').value = c.deposit || 0;
+        document.getElementById('c-client-paid').value = c.clientPaid || 'paid';
+        document.getElementById('c-salon-settled').value = c.salonSettled || 'unsettled';
+        document.getElementById('c-notes').value = c.notes || '';
+
+        AppState.tempPhotos = {
+          beforeThumb: c.beforeThumb || null,
+          beforeFullId: c.beforeFullId || null,
+          afterThumb: c.afterThumb || null,
+          afterFullId: c.afterFullId || null
+        };
+        if (c.beforeThumb) setUploadBoxPreview('before', c.beforeThumb);
+        if (c.afterThumb) setUploadBoxPreview('after', c.afterThumb);
+      } else {
+        document.getElementById('client-modal-title').textContent = 'ثبت پرونده مشتری جدید';
+        document.getElementById('c-name').value = '';
+        document.getElementById('c-phone').value = '';
+        document.getElementById('c-tier').value = 'normal';
+        document.getElementById('c-visit-date').value = '';
+        document.getElementById('c-effect').value = 'والیوم';
+        document.getElementById('c-curl').value = 'CC';
+        document.getElementById('c-size').value = '';
+        document.getElementById('c-next-date').value = '';
+        document.getElementById('c-total-price').value = '';
+        document.getElementById('c-my-percent').value = AppState.settings.defaultPercent;
+        document.getElementById('c-tip').value = 0;
+        document.getElementById('c-deposit').value = 0;
+        document.getElementById('c-client-paid').value = 'paid';
+        document.getElementById('c-salon-settled').value = 'unsettled';
+        document.getElementById('c-notes').value = '';
+      }
+      updateLiveCalc();
+      document.getElementById('client-modal').classList.add('open');
+    }
+
+    function updateLiveCalc() {
+      const total = Number(document.getElementById('c-total-price').value || 0);
+      const pct = Number(document.getElementById('c-my-percent').value || 0);
+      const tip = Number(document.getElementById('c-tip').value || 0);
+
+      const myService = Math.round((total * pct) / 100);
+      const salonShare = total - myService;
+      const netIncome = myService + tip;
+
+      document.getElementById('prev-my-service').textContent = formatMoney(myService);
+      document.getElementById('prev-tip').textContent = formatMoney(tip);
+      document.getElementById('prev-salon').textContent = formatMoney(salonShare);
+      document.getElementById('prev-net').textContent = formatMoney(netIncome);
+    }
+
+    async function saveClient() {
+      const name = document.getElementById('c-name').value.trim();
+      if (!name) {
+        alert('لطفاً نام مشتری را وارد کنید.');
+        return;
+      }
+
+      const id = document.getElementById('edit-client-id').value || ('client_' + Date.now());
+      const totalPrice = Number(document.getElementById('c-total-price').value || 0);
+      const myPercent = Number(document.getElementById('c-my-percent').value || 0);
+      const tip = Number(document.getElementById('c-tip').value || 0);
+      const deposit = Number(document.getElementById('c-deposit').value || 0);
+
+      const myServiceShare = Math.round((totalPrice * myPercent) / 100);
+      const salonShare = totalPrice - myServiceShare;
+
+      const record = {
+        id,
+        name,
+        phone: document.getElementById('c-phone').value.trim(),
+        tier: document.getElementById('c-tier').value,
+        visitDate: document.getElementById('c-visit-date').value.trim(),
+        effect: document.getElementById('c-effect').value,
+        curl: document.getElementById('c-curl').value,
+        size: document.getElementById('c-size').value.trim(),
+        nextDate: document.getElementById('c-next-date').value.trim(),
+        totalPrice,
+        myPercent,
+        tip,
+        deposit,
+        myServiceShare,
+        salonShare,
+        myTotalNet: myServiceShare + tip,
+        clientPaid: document.getElementById('c-client-paid').value,
+        salonSettled: document.getElementById('c-salon-settled').value,
+        notes: document.getElementById('c-notes').value.trim(),
+        beforeThumb: AppState.tempPhotos.beforeThumb,
+        beforeFullId: AppState.tempPhotos.beforeFullId,
+        afterThumb: AppState.tempPhotos.afterThumb,
+        afterFullId: AppState.tempPhotos.afterFullId,
+        updatedAt: Date.now()
+      };
+
+      const idx = AppState.clients.findIndex(x => x.id === id);
+      if (idx > -1) {
+        AppState.clients[idx] = record;
+      } else {
+        AppState.clients.unshift(record);
+      }
+
+      await persistAppData();
+      closeModal('client-modal');
+      renderAll();
+    }
+
+    async function deleteClient(id) {
+      if (!confirm('آیا از حذف این پرونده مطمئن هستید؟')) return;
+      const c = AppState.clients.find(x => x.id === id);
+      if (c) {
+        if (c.beforeFullId) await dbDelete('photos', c.beforeFullId);
+        if (c.afterFullId) await dbDelete('photos', c.afterFullId);
+      }
+      AppState.clients = AppState.clients.filter(x => x.id !== id);
+      await persistAppData();
+      renderAll();
+    }
+
+    async function toggleSalonSettled(id) {
+      const c = AppState.clients.find(x => x.id === id);
+      if (!c) return;
+      c.salonSettled = c.salonSettled === 'settled' ? 'unsettled' : 'settled';
+      await persistAppData();
+      renderAll();
+    }
+
+    function sendWhatsAppReminder(client) {
+      if (!client.phone) {
+        alert('شماره موبایل برای این مشتری ثبت نشده است.');
+        return;
+      }
+      let phone = client.phone.replace(/\D/g, '');
+      if (phone.startsWith('0')) phone = '98' + phone.slice(1);
+      const msg = AppState.settings.waTemplate
+        .replace('{name}', client.name)
+        .replace('{date}', client.nextDate || 'آینده');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function setClientFilter(filter, el) {
+      AppState.filter = filter;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderClients();
+    }
+
+    async function saveGlueStatus() {
+      AppState.glue = {
+        name: document.getElementById('glue-name').value.trim() || 'چسب مژه',
+        openDate: document.getElementById('glue-open-date').value.trim(),
+        isoDate: document.getElementById('glue-iso-date').value,
+        env: document.getElementById('glue-env').value.trim()
+      };
+      await persistAppData();
+      renderAll();
+      alert('وضعیت چسب ذخیره شد.');
+    }
+
+    function openInventoryModal() {
+      document.getElementById('inv-name').value = '';
+      document.getElementById('inv-qty').value = 1;
+      document.getElementById('inv-min').value = 2;
+      document.getElementById('inventory-modal').classList.add('open');
+    }
+
+    async function saveInventoryItem() {
+      const name = document.getElementById('inv-name').value.trim();
+      if (!name) return;
+      AppState.inventory.push({
+        id: 'inv_' + Date.now(),
+        name,
+        qty: Number(document.getElementById('inv-qty').value || 0),
+        min: Number(document.getElementById('inv-min').value || 1)
+      });
+      await persistAppData();
+      closeModal('inventory-modal');
+      renderAll();
+    }
+
+    async function changeInventoryQty(id, delta) {
+      const item = AppState.inventory.find(x => x.id === id);
+      if (!item) return;
+      item.qty = Math.max(0, item.qty + delta);
+      await persistAppData();
+      renderAll();
+    }
+
+    async function deleteInventoryItem(id) {
+      AppState.inventory = AppState.inventory.filter(x => x.id !== id);
+      await persistAppData();
+      renderAll();
+    }
+
+    async function addCostItem() {
+      const name = document.getElementById('cost-item-name').value.trim();
+      const price = Number(document.getElementById('cost-item-price').value || 0);
+      const clientsCount = Number(document.getElementById('cost-item-clients').value || 0);
+
+      if (!name || price <= 0 || clientsCount <= 0) {
+        alert('لطفاً نام ماده، قیمت خرید و تعداد مشتری قابل پوشش را به درستی وارد کنید.');
+        return;
+      }
+
+      AppState.costItems.push({
+        id: 'cost_' + Date.now(),
+        name,
+        price,
+        clientsCount,
+        perClient: Math.round(price / clientsCount)
+      });
+
+      document.getElementById('cost-item-name').value = '';
+      document.getElementById('cost-item-price').value = '';
+      document.getElementById('cost-item-clients').value = '';
+
+      await persistAppData();
+      renderCosting();
+    }
+
+    async function deleteCostItem(id) {
+      AppState.costItems = AppState.costItems.filter(x => x.id !== id);
+      await persistAppData();
+      renderCosting();
+    }
+
+    function openSettingsModal() {
+      document.getElementById('settings-modal').classList.add('open');
+    }
+
+    async function saveAppSettings() {
+      AppState.settings.defaultPercent = Number(document.getElementById('set-default-percent').value || 60);
+      AppState.settings.waTemplate = document.getElementById('set-wa-template').value;
+      await persistAppData();
+      closeModal('settings-modal');
+      alert('تنظیمات ذخیره شد.');
+    }
+
+    function exportBackup() {
+      const dataStr = JSON.stringify({
+        app: 'FaribaLashPWA',
+        exportedAt: new Date().toISOString(),
+        clients: AppState.clients,
+        inventory: AppState.inventory,
+        costItems: AppState.costItems,
+        glue: AppState.glue,
+        settings: AppState.settings
+      }, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fariba-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.clients) AppState.clients = parsed.clients;
+          if (parsed.inventory) AppState.inventory = parsed.inventory;
+          if (parsed.costItems) AppState.costItems = parsed.costItems;
+          if (parsed.glue) AppState.glue = parsed.glue;
+          if (parsed.settings) AppState.settings = parsed.settings;
+          await persistAppData();
+          renderAll();
+          closeModal('settings-modal');
+          alert('اطلاعات با موفقیت بازیابی شد!');
+        } catch {
+          alert('فایل پشتیبان معتبر نیست.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderDashboard() {
+      let totalMyIncome = 0;
+      let totalTips = 0;
+      let totalSalonShare = 0;
+      let unsettledSalonCount = 0;
+      let vipCount = 0;
+
+      AppState.clients.forEach(c => {
+        totalMyIncome += (c.myTotalNet || 0);
+        totalTips += (c.tip || 0);
+        totalSalonShare += (c.salonShare || 0);
+        if (c.salonSettled !== 'settled') unsettledSalonCount++;
+        if (c.tier === 'vip') vipCount++;
+      });
+
+      document.getElementById('stat-my-income').textContent = formatMoney(totalMyIncome);
+      document.getElementById('stat-tips-sum').textContent = 'انعام: ' + formatMoney(totalTips);
+      document.getElementById('stat-salon-share').textContent = formatMoney(totalSalonShare);
+      document.getElementById('stat-unsettled-salon').textContent = `تسویه نشده: ${unsettledSalonCount} مورد`;
+      document.getElementById('stat-total-clients').textContent = AppState.clients.length + ' نفر';
+      document.getElementById('stat-vip-count').textContent = `👑 VIP: ${vipCount} نفر`;
+
+      if (AppState.glue && AppState.glue.isoDate) {
+        const opened = new Date(AppState.glue.isoDate);
+        const diffDays = Math.floor((Date.now() - opened.getTime()) / (1000 * 60 * 60 * 24));
+        const remaining = Math.max(0, 35 - diffDays);
+        document.getElementById('stat-glue-days').textContent = remaining > 0 ? `${remaining} روز مانده` : 'نیاز به تعویض!';
+        document.getElementById('stat-glue-sub').textContent = `${AppState.glue.name} (${AppState.glue.openDate || ''})`;
+      }
+
+      const upcoming = AppState.clients.filter(c => c.nextDate);
+      const upWrap = document.getElementById('upcoming-appointments-list');
+      if (upcoming.length === 0) {
+        upWrap.innerHTML = `<div class="card empty-state">هنوز نوبت ترمیم بعدی ثبت نشده است.</div>`;
+      } else {
+        upWrap.innerHTML = upcoming.map(c => `
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">
+                ${c.name} ${c.tier === 'vip' ? '<span class="badge badge-vip">👑 VIP</span>' : ''}
+              </div>
+              <div style="font-size:12px; color:var(--text-muted);">
+                موعد ترمیم: <strong style="color:var(--pink-dark);">${c.nextDate}</strong> | ${c.effect} (${c.curl})
+              </div>
+            </div>
+            <button class="btn btn-whatsapp btn-sm" onclick='sendWhatsAppReminder(${JSON.stringify(c).replace(/'/g, "&apos;")})'>
+              یادآور واتساپ
+            </button>
+          </div>
+        `).join('');
+      }
+
+      const lowItems = AppState.inventory.filter(i => i.qty <= i.min);
+      const lowWrap = document.getElementById('low-stock-alerts');
+      if (lowItems.length === 0) {
+        lowWrap.innerHTML = `<div class="card" style="font-size:13px; color:var(--success);">✅ تمام اقلام انبارک در وضعیت مطلوب هستند.</div>`;
+      } else {
+        lowWrap.innerHTML = lowItems.map(i => `
+          <div class="card" style="border-right:4px solid var(--danger); display:flex; justify-content:space-between;">
+            <span style="font-weight:700;">⚠️ ${i.name}</span>
+            <span class="badge badge-unpaid">موجودی: ${i.qty}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderClients() {
+      const q = document.getElementById('client-search').value.trim().toLowerCase();
+      let list = AppState.clients;
+
+      if (AppState.filter === 'vip') list = list.filter(c => c.tier === 'vip');
+      if (AppState.filter === 'normal') list = list.filter(c => c.tier !== 'vip');
+
+      if (q) {
+        list = list.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          (c.phone && c.phone.includes(q)) ||
+          (c.effect && c.effect.toLowerCase().includes(q))
+        );
+      }
+
+      const wrap = document.getElementById('clients-list');
+      if (list.length === 0) {
+        wrap.innerHTML = `<div class="card empty-state">پرونده‌ای یافت نشد. روی «+ ثبت مشتری جدید» بزنید.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(c => `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <strong style="font-size:15px;">${c.name}</strong>
+              ${c.tier === 'vip'
+                ? '<span class="badge badge-vip">👑 VIP</span>'
+                : '<span class="badge badge-normal">معمولی</span>'}
+            </div>
+            <span style="font-size:12px; color:var(--text-muted);">${c.visitDate || ''}</span>
+          </div>
+
+          <div class="tech-tags">
+            <span class="tech-tag">افکت: ${c.effect}</span>
+            <span class="tech-tag">فر: ${c.curl}</span>
+            ${c.size ? `<span class="tech-tag">سایز: ${c.size}</span>` : ''}
+            ${c.nextDate ? `<span class="tech-tag">ترمیم بعدی: ${c.nextDate}</span>` : ''}
+          </div>
+
+          ${(c.beforeThumb || c.afterThumb) ? `
+            <div class="photo-pair">
+              <div class="photo-box" onclick="openFullPhoto('${c.beforeFullId || ''}', '${c.beforeThumb || ''}', 'قبل از کار - ${c.name}')">
+                ${c.beforeThumb ? `<img src="${c.beforeThumb}" alt="قبل" /><span class="photo-tag">قبل (لمس برای بزرگنمایی)</span>` : '<span style="font-size:12px; color:var(--text-muted);">بدون عکس قبل</span>'}
+              </div>
+              <div class="photo-box" onclick="openFullPhoto('${c.afterFullId || ''}', '${c.afterThumb || ''}', 'بعد از کار - ${c.name}')">
+                ${c.afterThumb ? `<img src="${c.afterThumb}" alt="بعد" /><span class="photo-tag">بعد (لمس برای بزرگنمایی)</span>` : '<span style="font-size:12px; color:var(--text-muted);">بدون عکس بعد</span>'}
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="margin-top:10px; font-size:12.5px; background:var(--pink-soft); padding:9px 12px; border-radius:12px;">
+            <div style="display:flex; justify-content:space-between;">
+              <span>مبلغ کل: <strong>${formatMoney(c.totalPrice)}</strong> (${c.myPercent}٪ من)</span>
+              <span>انعام: <strong>${formatMoney(c.tip)}</strong></span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:4px; color:var(--pink-dark);">
+              <span>سهم خالص من: <strong>${formatMoney(c.myTotalNet)}</strong></span>
+              <span>سهم سالن: <strong>${formatMoney(c.salonShare)}</strong></span>
+            </div>
+          </div>
+
+          ${c.notes ? `<p style="font-size:12px; color:var(--text-muted); margin-top:8px;">📝 ${c.notes}</p>` : ''}
+
+          <div style="display:flex; gap:6px; margin-top:12px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="openClientModal('${c.id}')">✏️ ویرایش</button>
+            ${c.phone ? `<button class="btn btn-whatsapp btn-sm" onclick='sendWhatsAppReminder(${JSON.stringify(c).replace(/'/g, "&apos;")})'>واتساپ</button>` : ''}
+            <button class="btn btn-danger-soft btn-sm" style="margin-right:auto;" onclick="deleteClient('${c.id}')">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFinance() {
+      let gross = 0, myService = 0, tips = 0, salon = 0, unsettledSalon = 0;
+      AppState.clients.forEach(c => {
+        gross += c.totalPrice || 0;
+        myService += c.myServiceShare || 0;
+        tips += c.tip || 0;
+        salon += c.salonShare || 0;
+        if (c.salonSettled !== 'settled') unsettledSalon += (c.salonShare || 0);
+      });
+
+      document.getElementById('finance-summary-card').innerHTML = `
+        <div class="calc-row"><span>کل کارکرد (بدون انعام):</span><strong>${formatMoney(gross)}</strong></div>
+        <div class="calc-row"><span>سهم خدمات من:</span><strong>${formatMoney(myService)}</strong></div>
+        <div class="calc-row"><span>مجموع انعام‌ها (۱۰۰٪ برای من):</span><strong style="color:var(--success);">${formatMoney(tips)}</strong></div>
+        <div class="calc-row"><span>کل سهم سالن:</span><strong>${formatMoney(salon)}</strong></div>
+        <div class="calc-row"><span>بدهی/تسویه نشده با سالن:</span><strong style="color:var(--danger);">${formatMoney(unsettledSalon)}</strong></div>
+        <div class="calc-row total"><span>جمع کل درآمد خالص من:</span><span>${formatMoney(myService + tips)}</span></div>
+      `;
+
+      const listWrap = document.getElementById('finance-list');
+      if (AppState.clients.length === 0) {
+        listWrap.innerHTML = `<div class="card empty-state">تراکنشی ثبت نشده است.</div>`;
+        return;
+      }
+
+      listWrap.innerHTML = AppState.clients.map(c => `
+        <div class="card">
+          <div class="card-header">
+            <strong>${c.name} ${c.tier === 'vip' ? '👑' : ''}</strong>
+            <span class="badge ${c.salonSettled === 'settled' ? 'badge-paid' : 'badge-unpaid'}" style="cursor:pointer;" onclick="toggleSalonSettled('${c.id}')">
+              ${c.salonSettled === 'settled' ? '✓ تسویه با سالن' : '⏳ تسویه نشده با سالن'}
+            </span>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted);">
+            کل: ${formatMoney(c.totalPrice)} | سهم من (${c.myPercent}٪): ${formatMoney(c.myServiceShare)} | انعام: ${formatMoney(c.tip)} | بیعانه: ${formatMoney(c.deposit)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderInventory() {
+      const wrap = document.getElementById('inventory-list');
+      if (AppState.inventory.length === 0) {
+        wrap.innerHTML = `<div class="card empty-state">کالایی در انبارک ثبت نشده است.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = AppState.inventory.map(item => `
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:700;">${item.name}</div>
+            <div style="font-size:12px; color:${item.qty <= item.min ? 'var(--danger)' : 'var(--text-muted)'};">
+              موجودی: <strong>${item.qty}</strong> (حداقل مجاز: ${item.min})
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="changeInventoryQty('${item.id}', -1)">-</button>
+            <button class="btn btn-gold btn-sm" onclick="changeInventoryQty('${item.id}', 1)">+</button>
+            <button class="btn btn-danger-soft btn-sm" onclick="deleteInventoryItem('${item.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCosting() {
+      const totalPerClient = AppState.costItems.reduce((acc, item) => acc + item.perClient, 0);
+      document.getElementById('total-cost-per-client').textContent = formatMoney(totalPerClient);
+
+      const wrap = document.getElementById('costing-list');
+      if (AppState.costItems.length === 0) {
+        wrap.innerHTML = `<div class="card empty-state">هنوز ماده‌ای برای محاسبه بهای تمام‌شده اضافه نشده است.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = AppState.costItems.map(item => `
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:700; font-size:14px;">${item.name}</div>
+            <div style="font-size:12px; color:var(--text-muted);">
+              خرید بسته: ${formatMoney(item.price)} ÷ ${item.clientsCount} مشتری
+            </div>
+            <div style="font-size:13px; font-weight:700; color:var(--pink-dark); margin-top:2px;">
+              سهم هر مشتری: ${formatMoney(item.perClient)}
+            </div>
+          </div>
+          <button class="btn btn-danger-soft btn-sm" onclick="deleteCostItem('${item.id}')">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderClients();
+      renderFinance();
+      renderInventory();
+      renderCosting();
+    }
+
+    initDB().then(loadAppData).then(renderAll);
+  </script>
+</body>
+</html>
